@@ -1,4 +1,4 @@
-// Featured People - Updated November 7, 2026
+// Featured People - Updated November 28, 2026
 function noop() { }
 function run(fn) {
     return fn();
