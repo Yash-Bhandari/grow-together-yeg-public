@@ -4566,7 +4566,7 @@ function get_each_context(ctx, list, i) {
 	return child_ctx;
 }
 
-// (348:5) {#each wards as [wardName, councillor, email]}
+// (343:5) {#each wards as [wardName, councillor, email]}
 function create_each_block(ctx) {
 	let option;
 	let t0_value = /*councillor*/ ctx[26] + "";
@@ -4613,7 +4613,7 @@ function create_each_block(ctx) {
 	};
 }
 
-// (384:2) {:else}
+// (379:2) {:else}
 function create_else_block(ctx) {
 	let div1;
 	let button;
@@ -4677,7 +4677,7 @@ function create_else_block(ctx) {
 	};
 }
 
-// (377:2) {#if !showTemplate}
+// (372:2) {#if !showTemplate}
 function create_if_block(ctx) {
 	let button;
 	let t;
@@ -6605,11 +6605,9 @@ ${name}
 		const subjectLine = getSubjectLine();
 		const cityClerkEmail = 'city.clerk@edmonton.ca';
 		const mayorEmail = 'andrew.knack@edmonton.ca';
-		const premierEmail = 'premier@gov.ab.ca';
-		const municipalAffairsEmail = 'minister.municipalaffairs@gov.ab.ca';
 
-		// CC the resident's own councillor, the mayor and the provincial recipients
-		const ccRecipients = [ward.email, mayorEmail, premierEmail, municipalAffairsEmail];
+		// CC the resident's own councillor and the mayor
+		const ccRecipients = [ward.email, mayorEmail];
 
 		const params = {
 			subject: encodeURIComponent(subjectLine),
