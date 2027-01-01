@@ -4566,7 +4566,7 @@ function get_each_context(ctx, list, i) {
 	return child_ctx;
 }
 
-// (344:5) {#each wards as [wardName, councillor, email]}
+// (348:5) {#each wards as [wardName, councillor, email]}
 function create_each_block(ctx) {
 	let option;
 	let t0_value = /*councillor*/ ctx[26] + "";
@@ -4613,7 +4613,7 @@ function create_each_block(ctx) {
 	};
 }
 
-// (380:2) {:else}
+// (384:2) {:else}
 function create_else_block(ctx) {
 	let div1;
 	let button;
@@ -4677,7 +4677,7 @@ function create_else_block(ctx) {
 	};
 }
 
-// (373:2) {#if !showTemplate}
+// (377:2) {#if !showTemplate}
 function create_if_block(ctx) {
 	let button;
 	let t;
@@ -6587,7 +6587,7 @@ function instance($$self, $$props, $$invalidate) {
 		? `Resident of ${selectedHood} in Ward ${ward.wardName}`
 		: `Resident of Ward ${ward.wardName}`;
 
-		const letter = `Dear Premier Smith, Minister Williams, Mayor Knack and members of Council,
+		const letter = `Dear Mayor Knack and Councillor ${ward.councillor},
 
 ${letterbody.markdown}
 
@@ -6599,30 +6599,28 @@ ${name}
 	};
 
 	const draftLetter = (wardName, name) => {
-		console.log(selectedHood);
-		console.log(selectedWard);
 		const ward = wardData.find(ward => ward.wardName === wardName);
 		if (!ward) throw new Error(`Ward ${wardName} not found`);
 		const letter = writeLetter(wardName, name);
 		const subjectLine = getSubjectLine();
+		const cityClerkEmail = 'city.clerk@edmonton.ca';
 		const mayorEmail = 'andrew.knack@edmonton.ca';
 		const premierEmail = 'premier@gov.ab.ca';
 		const municipalAffairsEmail = 'minister.municipalaffairs@gov.ab.ca';
 
-		// Every councillor, plus the mayor and the provincial recipients
-		const councillorEmails = wardData.map(w => w.email);
-
-		const recipients = [...councillorEmails, mayorEmail, premierEmail, municipalAffairsEmail];
+		// CC the resident's own councillor, the mayor and the provincial recipients
+		const ccRecipients = [ward.email, mayorEmail, premierEmail, municipalAffairsEmail];
 
 		const params = {
 			subject: encodeURIComponent(subjectLine),
 			body: encodeURIComponent(letter),
-			to: encodeURIComponent(recipients.join(',')),
+			to: encodeURIComponent(cityClerkEmail),
+			cc: encodeURIComponent(ccRecipients.join(',')),
 			bcc: encodeURIComponent('growtogetheryeg@gmail.com')
 		};
 
 		// manually constructing mailto link to avoid wonky encoding issues
-		let mailto = `mailto:${params.to}?subject=${params.subject}&body=${params.body}&bcc=${params.bcc}`;
+		const mailto = `mailto:${params.to}?cc=${params.cc}&subject=${params.subject}&body=${params.body}&bcc=${params.bcc}`;
 
 		window.open(mailto);
 	};
